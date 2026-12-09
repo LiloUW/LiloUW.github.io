@@ -7,6 +7,7 @@ Every recipe ends the same way: **build and check** (last section), then commit 
 | I want to… | Edit | Recipe |
 | --- | --- | --- |
 | Add a news story | new file in `_posts/` + photos in `assets/img/news/<slug>/` | [News story](#add-a-news-story) |
+| Announce a story on Bluesky or LinkedIn | `_scripts/post_bluesky.py` (or `/announce` in Claude Code) | [Social media](#announce-a-story-on-social-media) |
 | Add, move or update a person | `_data/people.yml` (+ headshot in `assets/img/people/`) | [People](#people) |
 | Add a publication | `_data/publications.yml` | [Publications](#publications) |
 | Change a research area | `_data/research.yml` (+ banner in `assets/img/research/`) | [Research areas](#research-areas) |
@@ -59,6 +60,28 @@ Abstract paragraph(s)...
 ```
 
 **Finding social posts:** LinkedIn posts can't be found by searching. Profile and activity pages return HTTP 999 or a login wall, and search engines don't index posts. A post is only reachable through its direct link, so **ask the site owner for the LinkedIn link**. Prof. Pozzo's Bluesky (`lilopozzo.bsky.social`) is public and can be scanned by date: `https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=lilopozzo.bsky.social&limit=100` (page with `cursor`; full-size photos are under `embed.images[].fullsize`). Bluesky's search endpoint needs a login. A LinkedIn post's date is encoded in its ID: `(activity_id >> 22) / 1000` gives Unix seconds; public posts expose their photos in the page HTML (`media.licdn.com/.../feedshare-...`). Identify only people the source names.
+
+## Announce a story on social media
+
+Once a story is live on the website, it can be announced on Bluesky (posted by a script) and LinkedIn (posted by you through LinkedIn's share window). The rules for the wording are in SITE_GUIDE.md §5, "Social media posts". In Claude Code, `/announce` (or "announce the latest story") drafts both posts, shows them to you, and posts only what you approve.
+
+**One-time setup (Bluesky).** In Bluesky, go to Settings → Privacy and security → App passwords and create one (e.g. "pozzo website"). Then, in Terminal, store it in the Mac's Keychain; the command asks for the password, so it never appears on screen or in the chat:
+```bash
+security add-generic-password -s pozzo-site-bluesky -a lilopozzo.bsky.social -w
+```
+To replace it later, delete it with `security delete-generic-password -s pozzo-site-bluesky` and add the new one. You can revoke the app password in Bluesky at any time.
+
+**Post to Bluesky:**
+```bash
+python3 _scripts/post_bluesky.py _posts/<story>.md --text "Post text, up to 300 characters"          # preview
+python3 _scripts/post_bluesky.py _posts/<story>.md --text "Post text, up to 300 characters" --yes    # post
+```
+- Without `--yes` nothing is sent: it shows the text, its length, the link card and whether the story is live.
+- The post shows a link card with the story's title, first paragraph and main photo. `--embed photo` posts the photo itself (with its alt text) and adds the story link to the text instead.
+- It refuses text over 300 characters, a story that isn't live yet, or one already announced (`--force` overrides that last check).
+- After posting it prints the post's link and writes it into the story's front matter as `social: bluesky: <link>`. Commit that change.
+
+**Post to LinkedIn:** open `https://www.linkedin.com/sharing/share-offsite/?url=<story link>`, paste the text, add @-tags and post. If you like, add the post's link to the story as `linkedin: <link>` under `social:`.
 
 ## People
 

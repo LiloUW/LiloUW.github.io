@@ -21,7 +21,7 @@ assets/          files served as-is: img/, interactive/ (animated figures), vide
 _layouts/        page templates          _includes/  shared pieces (header, footer, ...)
 _sass/main.scss  colours and styles
 _sources/        originals, not published: uncropped images, figure source code, the CV PDF
-_scripts/        build.sh (local build + checks), check_site.py
+_scripts/        build.sh (local build + checks), check_site.py, post_bluesky.py (announce stories on Bluesky)
 docs/            the guides listed below
 _config.yml      site title, description and build settings     CNAME  the custom domain
 ```
@@ -41,6 +41,7 @@ _config.yml      site title, description and build settings     CNAME  the custo
 1. Edit the relevant file (see [docs/HOW_TO.md](docs/HOW_TO.md)).
 2. Preview and check: `_scripts/build.sh`, then `python3 -m http.server 8000 -d /tmp/pozzo-site` and open http://localhost:8000.
 3. Commit and push to `main`.
+4. Optionally announce a new story on Bluesky and LinkedIn ([docs/HOW_TO.md](docs/HOW_TO.md#announce-a-story-on-social-media); in Claude Code, `/announce`).
 
 With Claude Code opened on this folder, asking something like "add a news story about X with these photos" is enough; it follows CLAUDE.md and the guides.
 

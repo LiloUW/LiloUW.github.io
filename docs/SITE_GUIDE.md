@@ -35,6 +35,7 @@ These are explicit requests from Prof. Pozzo's group. Follow them on every updat
 9. **Check before reporting done:** build with `_scripts/build.sh` (it runs `_scripts/check_site.py`) and screenshot changed pages (§8).
 10. **Don't commit or push without asking**, and start every session with `git pull --ff-only` (§8).
 11. **Alumni are listed without photos**, and the full CV PDF is not published (§10).
+12. **Social media posts (Bluesky, LinkedIn) announce stories that are already live**, link back to the website, and go out only after the owner approves the exact text (§5, "Social media posts").
 
 ## 1. How the site works
 
@@ -77,7 +78,8 @@ Every page file lives in `_pages/` and sets its own `permalink` (the address); `
 | `_layouts/`, `_includes/`, `_sass/` | Templates, shared pieces, styles (§3) | Rendered into pages |
 | `assets/` | Files served as-is: `img/` (by page: `courses/`, `lab/`, `news/<slug>/`, `people/`, `research/`), `interactive/`, `video/`, `css/main.scss` (imports `_sass/main.scss`), `libs/` (Bootstrap, Font Awesome), icons | Yes |
 | `_sources/` | Originals: `images/` (uncropped images, mirroring `assets/img/`), `interactive/<name>/` (figure source code and rebuild scripts), `documents/` (the CV PDF) | No |
-| `_scripts/` | `build.sh`, `check_site.py`, `local-build/Gemfile` | No |
+| `_scripts/` | `build.sh`, `check_site.py`, `post_bluesky.py`, `local-build/Gemfile` | No |
+| `.claude/skills/` | Claude Code skills for this site (`announce`: social media posts) | No |
 | `docs/` | These guides | No |
 | `Images/` | Raw uploads (git-ignored); never reference it | No |
 | `README.md`, `CLAUDE.md`, `AGENTS.md` | Overview for people; instructions for AI agents | No |
@@ -112,7 +114,7 @@ Folders starting with `_` are never published unless listed under `include:` (on
 
 **`_data/cv/*.yml`**: `education`, `academic-experience`, `awards`, `entrepreneurship`, `service`, each a list of `{title, description}`; display order in `sections.yml`.
 
-**`_posts/YYYY-MM-DD-slug.md`** (news): front matter `title` (required), *optional* `image`, `image_alt`, `image_caption`, `thumbnail`, `gallery` (list of `{image, caption}`), `redirect_from`. The filename date is the story date. Template in HOW_TO.md.
+**`_posts/YYYY-MM-DD-slug.md`** (news): front matter `title` (required), *optional* `image`, `image_alt`, `image_caption`, `thumbnail`, `gallery` (list of `{image, caption}`), `redirect_from`, `social` (links to the story's announcements, `{bluesky, linkedin}`, written by `_scripts/post_bluesky.py`; not shown on the site). The filename date is the story date. Template in HOW_TO.md.
 
 ## 3. Visual style
 
@@ -241,6 +243,19 @@ Images in the same place must have the same proportions:
 - **Featured on the home page = the six newest papers with `corresponding: true`.** This is automatic: mark each paper where Prof. Pozzo is a corresponding author, and `_includes/publications.html` picks the newest six. Don't hand-pick papers or add `featured` flags. How to decide is in §6.
 - **Open Access badge (`open_access: true`):** only if the journal is fully (gold) open access in the [DOAJ](https://doaj.org) **and** the paper's year is on or after the journal's DOAJ `oa_start` year. Currently qualifying: Digital Discovery (2022+), ACS "Au" journals (e.g. ACS Polymers Au, 2021+), npj Computational Materials, Nature Communications, Photoacoustics (2013+), Ultrasonics Sonochemistry (2021+), Journal of Open Hardware, Journal of Open Source Software. Not Advanced Materials Interfaces before 2023, and never hybrid journals.
 
+### Social media posts
+
+Stories can be announced on Prof. Pozzo's Bluesky (`lilopozzo.bsky.social`) and LinkedIn, with the `/announce` skill (`.claude/skills/announce/`) or the recipe in HOW_TO.md.
+
+- **The website comes first.** Announce only stories that are live on pozzorg.com, and always link to the story.
+- **The owner approves the exact text** of every post before it goes out; nothing is posted automatically.
+- **Same facts as the story:** no added names, titles, @-handles or claims. Name only people the story names; the owner adds LinkedIn @-tags.
+- **Voice:** the group's, as posted from Prof. Pozzo's account ("our lab", "we"); warm and factual, like the stories.
+- **Bluesky:** at most 300 characters (aim for 200–280). The post shows a link card with the story's title, first paragraph and photo, so the text doesn't need the link. No hashtags unless the owner asks.
+- **LinkedIn:** 3–6 short sentences (about 80–200 words) ending with the story link; posted by the owner through LinkedIn's share window. Never automate LinkedIn's website.
+- **No Twitter/X.**
+- **Record each post** in the story's front matter (`social: bluesky: …`, `linkedin: …`) so no story is announced twice.
+
 ## 6. Sources and verification
 
 | What | Where to get it | How to verify / notes |
@@ -293,6 +308,7 @@ Remove each item once it's resolved.
 - **Oct 30, 2026:** interactive pipetting-robot figure (`assets/interactive/pipetting-robot.html`) added to the home page in a sandboxed frame, without a caption. At the owner's request it sits under the group photo at the photo's width; the photo column was widened (intro `col-md-5`, photo `col-md-7`) and the figure trimmed to a square window (`.figure-crop`) so the robot fills it (about 430 px tall at 1280 px).
 - **Oct 30, 2026:** SAXS instrument figure (`assets/interactive/saxs-instrument.html`, drawn open with 90 cm collimation) added; `home_figure` became the list `home_figures`. At the owner's request the photo, robot and SAXS figure are stacked vertically at the photo's width; the SAXS figure uses a trimmed 5:4 window (`.figure-crop--wide`).
 - **Oct 30, 2026:** at the owner's request the home page shows only the SAXS instrument under the group photo; the pipetting robot moved to the Courses page under Surface & Colloid Science (a course's optional `figure` in `_data/settings.yml`, square `.figure-crop` window, half the page width on desktop).
+- **Dec 9, 2026:** stories can be announced on Bluesky with `_scripts/post_bluesky.py` (app password in the macOS Keychain) and the `/announce` skill, which also drafts LinkedIn posts for the owner to share; every post needs the owner's approval.
 - The full CV PDF is intentionally not published (it lives in `_sources/documents/`, and `*.pdf` is excluded from the build).
 - **Nov 1, 2026:** repository reorganized for easier editing, with no change to the published site (the built output was compared file by file): pages moved to `_pages/`, guides to `docs/` (recipes from CLAUDE.md into `docs/HOW_TO.md`, a new `docs/DEPLOYMENT.md`), `_image_sources/` renamed `_sources/` (`images/`, `interactive/`, `documents/`), the CV PDF moved there, and `_scripts/build.sh` added for local builds.
 - Alumni are listed without photos.

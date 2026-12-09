@@ -1,0 +1,39 @@
+---
+name: announce
+description: Announce a published news story from the Pozzo group website on Bluesky (posted by script) and LinkedIn (drafted text plus LinkedIn's share window). Use when the owner asks to announce, share, post or "send out" a story or news item on Bluesky, LinkedIn or social media, or types /announce.
+---
+
+# Announce a news story on social media
+
+The website is the source of truth: a story is announced only after it is live on pozzorg.com, and every post links back to it. Posting is public and can't be fully taken back, so **nothing is posted until the owner approves the exact text**.
+
+Rules for the wording are in `docs/SITE_GUIDE.md` §5, "Social media posts"; the setup and command details are in `docs/HOW_TO.md`, "Announce a story on social media".
+
+## Steps
+
+1. **Pick the story.** `git pull --ff-only`. Use the story the owner names, or else the newest file in `_posts/`. If its front matter already has `social: bluesky:`, it was announced; say so and stop unless the owner wants a second post.
+2. **Check it's live.** The script's preview checks this; if the story isn't live yet, it must be committed, pushed and deployed first.
+3. **Read the story** and the social-media rules in SITE_GUIDE.md §5.
+4. **Draft both posts** from the story's own facts only:
+   - **Bluesky:** at most 300 characters including spaces (aim for 200–280), no link needed (the script adds a link card with the story's title, summary and photo). Prof. Pozzo's account posts it, so write as the group ("our lab", "we").
+   - **LinkedIn:** 3–6 short sentences (about 80–200 words), ending with the story link. Mention people by name as the story does; the owner adds @-tags in LinkedIn.
+5. **Show the drafts and ask for approval** (or edits). Don't post on a vague "looks good" to only one of them; confirm which posts to send.
+6. **Bluesky, once approved:** save the approved text to a file in the scratchpad and run, from the repository root:
+   ```bash
+   python3 _scripts/post_bluesky.py _posts/<story>.md --text-file <file>          # preview: check the output
+   python3 _scripts/post_bluesky.py _posts/<story>.md --text-file <file> --yes    # post
+   ```
+   The script refuses text over 300 characters, a story that isn't live, or one already announced. It prints the post link and writes it into the story's front matter (`social: bluesky: <link>`). If it reports no login, give the owner the Keychain command from HOW_TO.md; never ask for the password in the chat.
+7. **LinkedIn, once approved:** open LinkedIn's share window with the story link filled in, and give the owner the text to paste:
+   ```bash
+   open "https://www.linkedin.com/sharing/share-offsite/?url=<URL-encoded story link>"
+   ```
+   Don't automate LinkedIn's website or work around its bot checks. If the owner sends the post's link afterwards, add it to the story's front matter as `social: linkedin: <link>`.
+8. **Record it.** Stage the story file (with its new `social:` links) and ask before committing and pushing, as for any change.
+
+## Don't
+
+- Post anything the owner hasn't approved, or change approved text without asking.
+- Add facts, names, @-handles or hashtags that aren't in the story or given by the owner.
+- Mention or link Twitter/X.
+- Announce a story that isn't live on the website.

@@ -26,7 +26,8 @@ Jekyll site served by GitHub Pages from `main` (https://pozzorg.com, also https:
 | `_layouts/`, `_includes/`, `_sass/` | Templates, shared pieces, styles | rendered into pages |
 | `assets/` | Everything served as-is: `img/`, `interactive/`, `video/`, `css/`, `libs/`, icons | yes |
 | `_sources/` | Originals: uncropped images (`images/`, mirroring `assets/img/`), interactive-figure source code (`interactive/<name>/`), reference documents (`documents/`, e.g. the CV PDF) | no |
-| `_scripts/` | `build.sh` (local build + check), `check_site.py` (link and image checker), `local-build/Gemfile` | no |
+| `_scripts/` | `build.sh` (local build + check), `check_site.py` (link and image checker), `post_bluesky.py` (announce a story on Bluesky), `local-build/Gemfile` | no |
+| `.claude/skills/` | Claude Code skills for this site (`announce`) | no |
 | `docs/` | Guides for people and agents | no |
 | `Images/` | Raw uploads from the owner; git-ignored; never reference it | no |
 | `_config.yml`, `CNAME`, `Gemfile` | Site settings, custom domain, GitHub Pages gem | config |
@@ -40,4 +41,5 @@ Jekyll site served by GitHub Pages from `main` (https://pozzorg.com, also https:
 - **Keep the site light:** images under ~1 MB and ≤1600 px; compress videos (`avconvert -p PresetAppleM4V480pSD`) or use YouTube. GitHub rejects files over 100 MB.
 - **No Twitter/X** links, icons or meta tags, anywhere.
 - **LinkedIn can't be searched or scraped**: ask the owner for direct post or profile links, and don't try to get around its bot checks.
+- **Social media:** to announce a live story on Bluesky or LinkedIn, use the `/announce` skill (`.claude/skills/announce/`), which drafts the posts, gets the owner's approval and runs `_scripts/post_bluesky.py`. Never post without approval.
 - A failed Pages deploy with "job was not acquired by Runner" is a GitHub outage: `gh run rerun <id>` or push again.
