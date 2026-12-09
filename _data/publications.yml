@@ -1,25 +1,40 @@
 # Publications list, newest first (highest number = newest).
 # `corresponding: true` marks papers where Prof. Pozzo is a corresponding author; the home page
 # automatically features the six newest of these (see docs/SITE_GUIDE.md, "Writing and content style" → Publications).
-# Corresponding-author status has been checked for #91 and newer only.
+# Corresponding-author status has been checked for #92 and newer only.
 # Optional field `image:` (e.g. assets/img/toc/114.jpg) shows a TOC graphic next to the entry.
 # Legal name change in 2013 from Pozzo DC to Pozzo LD.
 
-- number: 120
+- number: 123
+  year: 2026
+  title: "Exploring Team-Based Undergraduate Research to Expand Opportunities"
+  authors: "Z. Wylie, A. Prybutok, L.D. Pozzo"
+  journal: "2026 ASEE Annual Conference & Exposition Proceedings (2026)"
+  url: "https://doi.org/10.18260/1-2--59808"
+
+- number: 122
+  year: 2026
+  title: "The Power of Tiny Spaces"
+  authors: "A. Andrieu-Brunsen, O. Azzaroni, H. Binyaminov, A. Danil de Namor, M. Fyta, J. García-Martínez, S. Guldin, S. Howorka, S. Lamotte, S.G. Lemay, B.V. Lotsch, S. Magdassi, K. Nakanishi, C. Plueg, S. Polarz, L.D. Pozzo, M. Rafti, M. Rehahn, A.G. Roth, C. Sanchez, D.A. Scherlis, G.J.A.A. Soler-Illia, I. Szleifer, K. Tschulik, M. Thommes, E. Toimil-Molares"
+  journal: "JACS Au, 6(8), 4353-4366 (2026)"
+  url: "https://doi.org/10.1021/jacsau.6c00663"
+  open_access: true
+
+- number: 121
   year: 2026
   title: "Synthesis and Magnetism of Silver Chromium Selenide Spinels"
   authors: "E.K. Bacon-Gershman, S.M. Harvey, C. Agag, A. Moeez, G. Ren, S. Wilson, Y. Xu, D.R. Gamelin, L.D. Pozzo, J.C. Idrobo, B.M. Cossairt"
   journal: "Journal of the American Chemical Society, 148(33), 35898-35907 (2026)"
   url: "https://doi.org/10.1021/jacs.6c09346"
 
-- number: 119
+- number: 120
   year: 2026
   title: "Bioproduction, bioprotection, and biocontainment in multi-kingdom microbial systems with 3D spatial control"
   authors: "L. Le, G. Altin-Yavuzarslan, E.C. Klatt, N. Sadaba, A.C. Berg, A.V. Karanjia, S.M. Brooks, J.G. Zalatan, L.D. Pozzo, J.M. Carothers, H.S. Alper, A. Nelson"
   journal: "Biofabrication, 18(2), 025028 (2026)"
   url: "https://doi.org/10.1088/1758-5090/ae55cd"
 
-- number: 118
+- number: 119
   year: 2026
   title: "An automated sampling workflow for parallel long-term membrane diffusion cell testing"
   authors: "C. Benstead, M. Politi, D.S. Bergsman, L.D. Pozzo"
@@ -28,21 +43,21 @@
   open_access: true
   corresponding: true
 
-- number: 117
+- number: 118
   year: 2026
   title: "Pushing the limits of mechanoredox RAFT polymerization methods"
   authors: "J.D. Kaff, M.N. Hodges, A. Moeez, S.M. Zeitler, L.D. Pozzo, M.R. Golder"
   journal: "Polymer Chemistry, 17(11), 1092-1099 (2026)"
   url: "https://doi.org/10.1039/d5py01061f"
 
-- number: 116
+- number: 117
   year: 2026
   title: "An automated system for electrodeposition of polymer thin films and their wetting analysis"
   authors: "H. Quinn, G.A. Robben, Z. Zheng, J. Yan, Y. Li, Z. Yang, M. Politi, N. Peek, L.D. Pozzo, J.G. Werner, K.A. Brown"
   journal: "Review of Scientific Instruments, 97(2), 023907 (2026)"
   url: "https://doi.org/10.1063/5.0309809"
 
-- number: 115
+- number: 116
   year: 2026
   title: "Solvent-Tuned Aggregation and Its Limited Functional Impact in a Rigid-Rod Indacenodithiophene-Benzothiadiazole Copolymer"
   authors: "L. Guio, P. Sommerville, L.D. Pozzo, C.K. Luscombe"
@@ -51,7 +66,7 @@
   open_access: true
   corresponding: true
 
-- number: 114
+- number: 115
   year: 2025
   title: "Assembly of small silica nanoparticles using lipid-tethered DNA ‘bonds’"
   authors: "H.T. Chiang, N. Kern, Z.R. Wylie, A. Moeez, H. Zhang, D. McKeen, N. SM Herringer, O. Gang, A.L. Ferguson, Z. Sherman, L.D. Pozzo"
@@ -59,14 +74,14 @@
   url: "https://doi.org/10.1039/D5SM00924C"
   corresponding: true
 
-- number: 113
+- number: 114
   year: 2025
   title: "Bond-centric modular design of protein assemblies"
   authors: "S. Wang, A. Favor, R.D. Kibler, J.M. Lubner, A.J. Borst, N. Coudray, R.L. Redler, H.T. Chiang, W. Sheffler, Y. Hsia, N.P. Bethel, Z. Li, D.C. Ekiert, G. Bhabha, L.D. Pozzo, D. Baker"
   journal: "Nature Materials, 24(10), 1644-1652 (2025)"
   url: "https://doi.org/10.1038/s41563-025-02297-5"
 
-- number: 112
+- number: 113
   year: 2025
   title: "Autonomous Phase Mapping of Gold Nanoparticles Synthesis with Differentiable Models of Spectral Shape"
   authors: "K. Vaddi, H.T. Chiang, A. Grey, Z.R. Wylie, L.D. Pozzo"
@@ -75,7 +90,7 @@
   open_access: true
   corresponding: true
 
-- number: 111
+- number: 112
   year: 2025
   title: "Accelerated sol-gel synthesis of nanoporous silica via integrated small angle x-ray scattering with an open-source automation platform"
   authors: "B.G. Pelkie, C.Y. Yung, Z.R. Wylie, L.D. Pozzo"
@@ -83,7 +98,7 @@
   url: "https://doi.org/10.1039/D5DD00274E"
   open_access: true
 
-- number: 110
+- number: 111
   year: 2025
   title: "Synthesis, assembly, and electrochemical performance of ultrasmall Sb₂S₃ nanoparticles"
   authors: "Z.R. Wylie, G.K. Lee, S. Lee, A. Moeez, G. Ren, J.C. Idrobo, P. Pauzauskie, L.D. Pozzo, V. Holmberg"
@@ -91,28 +106,28 @@
   url: "https://doi.org/10.1039/D5TA04184H"
   corresponding: true
 
-- number: 109
+- number: 110
   year: 2025
   title: "Hydrogel-Immobilized Multienzyme Systems for Cell-Free Chemical Bioproduction"
   authors: "W. Sugianto, R.A.L. Cardiff, C. Benstead, G. Altin-Yavuzarslan, L.D. Pozzo, A. Nelson, J.M. Carothers"
   journal: "ACS Synthetic Biology, 14(8), 3091-3104 (2025)"
   url: "https://doi.org/10.1021/acssynbio.5c00234"
 
-- number: 108
+- number: 109
   year: 2025
   title: "Efficient analysis of small-angle scattering curves for large biomolecular assemblies using Monte Carlo methods"
   authors: "H.T. Chiang, Z. Zhang, K. Vaddi, F.A. Tezcan, L.D. Pozzo"
   journal: "Applied Crystallography, 58(3) (2025)"
   url: "https://doi.org/10.1107/s1600576725003267"
 
-- number: 107
+- number: 108
   year: 2025
   title: "Design of light-and chemically responsive protein assemblies through host-guest interactions"
   authors: "Z. Zhang, H.T. Chiang, Y. Xia, N. Avakyan, R.R. Sonani, F. Wang, E.H. Egelman, J.J. De Yoreo, L.D. Pozzo, F.A. Tezcan"
   journal: "Chem, 11(6) (2025)"
   url: "https://doi.org/10.1016/j.chempr.2024.102407"
 
-- number: 106
+- number: 107
   year: 2025
   title: "Surfactant-assisted phase selective sonochemical synthesis of sodium yttrium fluoride nanoparticles"
   authors: "F. Baum, L. Forberger, A.B. Bard, R. Gariepy, P.J. Pauzauskie, L.D. Pozzo"
@@ -121,21 +136,21 @@
   open_access: true
   corresponding: true
 
-- number: 105
+- number: 106
   year: 2025
   title: "3D-Printed Protein-Based Bioplastics with Tunable Mechanical Properties Using Glycerol or Hyperbranched Poly(glycerol)s as Plasticizers"
   authors: "S.C. Millik, N. Sadaba, S.L. Hilburg, E. Sanchez-Rexach, M. Zhang, S. Yu, A.F. Vass, L.D. Pozzo, A. Nelson"
   journal: "Biomacromolecules, 26(3), 1725-1736 (2025)"
   url: "https://doi.org/10.1021/acs.biomac.4c01497"
 
-- number: 104
+- number: 105
   year: 2025
   title: "Biomimetic mineralization of positively charged silica nanoparticles templated by thermoresponsive protein micelles: applications to electrostatic assembly of hierarchical and composite superstructures"
   authors: "N.Y. Naser, W.C. Wixson, H. Larson, B.M. Cossairt, L.D. Pozzo, F. Baneyx"
   journal: "Soft Matter, 21(2), 166-178 (2025)"
   url: "https://doi.org/10.1039/d4sm00907j"
 
-- number: 103
+- number: 104
   year: 2025
   title: "Time-resolved small-angle neutron scattering for characterization of molecular exchange in lipid nanoparticle therapeutics"
   authors: "S.L. Hilburg, A. Sokolova, M. Cagnes, L.D. Pozzo"
@@ -143,21 +158,21 @@
   url: "https://doi.org/10.1016/j.jcis.2024.08.061"
   corresponding: true
 
-- number: 102
+- number: 103
   year: 2024
   title: "Strain learning in protein-based mechanical metamaterials"
   authors: "N. Sadaba, E. Sanchez-Rexach, C. Waltmann, S.L. Hilburg, L.D. Pozzo, M. Olvera de la Cruz, H. Sardon, L.R. Meza, A. Nelson"
   journal: "PNAS, 121(45), e2407929121 (2024)"
   url: "https://doi.org/10.1073/pnas.2407929121"
 
-- number: 101
+- number: 102
   year: 2024
   title: "Induced Chirality in QDs Using Thermoresponsive Elastin-like Polypeptides"
   authors: "C.D. Lowe, H.C. Larson, Y. Cai, H.T. Chiang, L.D. Pozzo, F. Baneyx, B.M. Cossairt"
   journal: "Langmuir, 41(1), 1047-1056 (2024)"
   url: "https://doi.org/10.1021/acs.langmuir.4c04339"
 
-- number: 100
+- number: 101
   year: 2024
   title: "Self-assembly of a Triblock Copolymer in the Presence of a Rigid Conjugated Polyelectrolyte"
   authors: "K. Li, K. Vaddi, S. Seifert, J. Mata, L.D. Pozzo"
@@ -165,16 +180,16 @@
   url: "https://doi.org/10.1021/acs.macromol.4c02429"
   corresponding: true
 
-- number: 99
+- number: 100
   year: 2024
   title: "Data-driven exploration of silver nanoplate formation in multidimensional chemical design spaces"
-  authors: "H.T. Chiang, K. Vaddi, L. Pozzo"
+  authors: "H.T. Chiang, K. Vaddi, L.D. Pozzo"
   journal: "Digital Discovery, 3(11), 2252 (2024)"
   url: "https://doi.org/10.1039/D4DD00211C"
   open_access: true
   corresponding: true
 
-- number: 98
+- number: 99
   year: 2024
   title: "Interfacial dynamics mediate surface binding events on supramolecular nanostructures"
   authors: "T. Christoff-Tempesta, Y. Cho, S.J. Kaser, L.D. Uliassi, X. Zuo, S.L. Hilburg, L.D. Pozzo, J.H. Ortony"
@@ -182,21 +197,21 @@
   url: "https://doi.org/10.1038/s41467-024-51494-4"
   open_access: true
 
-- number: 97
+- number: 98
   year: 2024
   title: "Engineering Low Volume Resuscitants for the Prehospital Care of Severe Hemorrhagic Shock"
   authors: "T.J. Pichon, X. Wang, E.E. Mickelson, W.C. Huang, S.L. Hilburg, S. Stucky, M. Ling, A.E.S. John, K.M. Ringgold, J.M. Snyder, L.D. Pozzo, M. Lu, N.J. White, S.H. Pun"
   journal: "Angewandte Chemie International Edition, 63(31), e202402078 (2024)"
   url: "https://doi.org/10.1002/anie.202402078"
 
-- number: 96
+- number: 97
   year: 2023
   title: "Synthesis and laser cooling of porous cubic α-NaYF nanocrystals"
   authors: "L. Forberger, M.A. Hilyard, R. Gariepy, F. Baum, L.D. Pozzo, P.J. Pauzauskie"
   journal: "Photonic Heat Engines: Science and Applications VI, PC129020I, SPIE (2024)"
   url: "https://doi.org/10.1117/12.3011153"
 
-- number: 95
+- number: 96
   year: 2023
   title: "Morphology of poly-3-hexyl-thiophene blends with styrene–isoprene–styrene block-copolymer elastomers from X-ray and neutron scattering"
   authors: "S.C. Scheiwiller, J.P. Mata, L.D. Pozzo"
@@ -204,14 +219,14 @@
   url: "https://doi.org/10.1039/d4sm00495g"
   corresponding: true
 
-- number: 94
+- number: 95
   year: 2023
   title: "Multi‐Step Nucleation of a Crystalline Silicate Framework via a Structurally Precise Prenucleation Cluster"
   authors: "B. Jin, Y. Chen, J. Tao, K.J. Lachowski, M.E. Bowden, Z. Zhang, L.D. Pozzo, N.M. Washton, K.T. Mueller, J. De Yoreo"
   journal: "Angewandte Chemie, 135(28), e202303770 (2023)"
   url: "https://doi.org/10.1002/ange.202303770"
 
-- number: 93
+- number: 94
   year: 2023
   title: "Anisotropic Gold Nanomaterial Synthesis Using Peptide Facet Specificity and Timed Intervention"
   authors: "K.J. Lachowski, H.T. Chiang, K. Torkelson, W. Zhou, S. Zhang, J. Pfaendtner, L.D. Pozzo"
@@ -219,57 +234,57 @@
   url: "https://doi.org/10.1021/acs.langmuir.3c01577"
   corresponding: true
 
-- number: 92
+- number: 93
   year: 2023
   title: "4D Printed Protein-AuNR Nanocomposites with Photothermal Shape Recovery"
   authors: "S. Yu, N. Sadaba, E. Sanchez-Rexach, S.L. Hilburg, L.D. Pozzo, G. Altin-Yavuzarslan, L.M. Liz-Marzán, D. Jimenez de Aberasturi, H. Sardon, A. Nelson"
   journal: "Advanced Functional Materials, 34(14), 2311209 (2023)"
   url: "https://doi.org/10.1002/adfm.202311209"
 
-- number: 91
+- number: 92
   year: 2023
   title: "Metric geometry tools for automatic structure phase map generation"
-  authors: "K. Vaddi, K. Li, L. Pozzo"
+  authors: "K. Vaddi, K. Li, L.D. Pozzo"
   journal: "Digital Discovery, 2, 1471-1483 (2023)"
   url: "https://doi.org/10.1039/d3dd00105a"
   open_access: true
 
-- number: 90
+- number: 91
   year: 2023
   title: "Insights into the Biomimetic Synthesis of 2D ZnO Nanomaterials through Peptoid Engineering"
   authors: "W. Yang, B. Cai, K.J. Lachowski, Q. Yin, J. De Yoreo, L.D. Pozzo, C-L. Chen"
   journal: "The Journal of Physical Chemistry Letters, 14, 9732 (2023)"
   url: "https://doi.org/10.1021/acs.jpclett.3c01882"
 
-- number: 89
+- number: 90
   year: 2023
   title: "Combating energy poverty via small-scale solar for initial electrification and post-disaster recovery in Guatemala and Puerto Rico communities"
   authors: "B.M. Sperry, F.Y. Dou, T. Dillon, W.K. Tatum, M.K. Chapko, L.D. Pozzo"
   journal: "Energy for Sustainable Development, 76, 101291 (2023)"
   url: "https://doi.org/10.1016/j.esd.2023.101291"
 
-- number: 88
+- number: 89
   year: 2023
   title: "Mechanisms of Biomolecular Self‐Assembly Investigated Through In Situ Observations of Structures and Dynamics"
   authors: "S.Y. Schmid, K. Lachowski, H.T. Chiang, L.D. Pozzo, J. De Yoreo, S. Zhang"
   journal: "Angewandte Chemie International Edition, 62(48), e202309725 (2023)"
   url: "https://doi.org/10.1002/anie.202309725"
 
-- number: 87
+- number: 88
   year: 2023
   title: "Computational and Experimental Determination of the Properties, Structure, and Stability of Peptoid Nanosheets and Nanotubes"
   authors: "M. Zhao, S. Zhang, R. Zheng, S. Alamdari, C.J. Mundy, J. Pfaendtner, L.D. Pozzo, C-L. Chen, J. De Yoreo, A.L. Ferguson"
   journal: "Biomacromolecules, 5(4), 2618 (2023)"
   url: "https://doi.org/10.1021/acs.biomac.3c00107"
 
-- number: 86
+- number: 87
   year: 2023
   title: "The human factor: results of a small-angle scattering data analysis round robin"
   authors: "B.R. Pauw, G.J. Smales, A.S. Anker, V. Annadurai, D.M. Balazs, R. Bienert, W.G. Bouwman, I. Breßler, J. Breternitz, E.S. Brok, G. Bryant, A.J. Clulow, E.R. Crater, F. De Geuser, A. Del Giudice, J. Deumer, S. Disch, S. Dutt, K. Frank, E. Fratini, P.R.A.F. Garcia, E.P. Gilbert, M.B. Hahn, J. Hallett, M. Hohenschutz, M. Hollamby, S. Huband, J. Ilavsky, J.K. Jochum, M. Juelsholt, B.W. Mansel, P. Penttilä, R.K. Pittkowski, G. Portale, L.D. Pozzo, L. Rochels, J.M. Rosalie, P.E.J. Saloga, S. Seibt, A.J. Smith, G.N. Smith, G.A. Spiering, T.M. Stawski, O. Taché, A.F. Thünemann, K. Toth, A.E. Whitten, J. Wuttke"
   journal: "J. Appl. Cryst., 56 (2023)"
   url: "https://doi.org/10.1107/S1600576723008324"
 
-- number: 85
+- number: 86
   year: 2023
   title: "A high-throughput workflow for the synthesis of CdSe nanocrystals using a sonochemical materials acceleration platform"
   authors: "M. Politi, F. Baum, K. Vaddi, E. Antonio, J. Vasquez, B.P. Bishop, N. Peek, V.C. Holmberg, L.D. Pozzo"
@@ -277,7 +292,7 @@
   url: "https://doi.org/10.1039/d3dd00033h"
   open_access: true
 
-- number: 84
+- number: 85
   year: 2023
   title: "The laboratory of Babel: highlighting community needs for integrated materials data management"
   authors: "B. Pelkie, L.D. Pozzo"
@@ -285,19 +300,26 @@
   url: "https://doi.org/10.1039/d3dd00022b"
   open_access: true
 
-- number: 83
+- number: 84
   year: 2023
   title: "Triplet Fusion Upconversion for Photocuring 3D Printed Particle‐Reinforced Composite Networks"
   authors: "J. Wong, S. Wei, R. Meir, N. Sadaba, N.A. Ballinger, E.K. Harmon, X. Gao, G. Altin‐Yavuzarslan, L.D. Pozzo, L.M. Campos, A. Nelson"
   journal: "Advanced Materials, 35(11), 2207673 (2023)"
   url: "https://doi.org/10.1002/adma.202207673"
 
-- number: 82
+- number: 83
   year: 2023
   title: "Mechanoredox Catalysis Enables a Sustainable and Versatile Reversible Addition-Fragmentation Chain Transfer Polymerization Process"
   authors: "P. Chakma, S.M. Zeitler, F. Baum, J. Yu, W. Shindy, L.D. Pozzo, M.R. Golder"
   journal: "Angewandte Chemie International Edition, 62(2), e202215733 (2023)"
   url: "https://doi.org/10.1002/anie.202215733"
+
+- number: 82
+  year: 2022
+  title: "An S-STEM Scholarship Program Engaging Transfer Students in the Materials Intensive Engineering Departments: Successes And Unexpected Challenges"
+  authors: "D. Arola, S. Maddox, C. Margherio, L.D. Pozzo, E. Roumeli, I. Fajardo"
+  journal: "2022 ASEE Zone IV Conference Proceedings (2022)"
+  url: "https://doi.org/10.18260/1-2--44717"
 
 - number: 81
   year: 2022
@@ -309,14 +331,14 @@
 - number: 80
   year: 2022
   title: "High-throughput and data driven strategies for the design of deep-eutectic solvent electrolytes"
-  authors: "J. Rodriguez, M. Politi, S. Adler, D. Beck, L. Pozzo"
+  authors: "J. Rodriguez, M. Politi, S. Adler, D. Beck, L.D. Pozzo"
   journal: "Molecular Systems Design & Engineering, 7, 933-949 (2022)"
   url: "https://doi.org/10.1039/d2me00050d"
 
 - number: 79
   year: 2022
   title: "Autonomous retrosynthesis of gold nanoparticles via spectral shape matching"
-  authors: "K. Vaddi, H. Thart Chiang, L. Pozzo"
+  authors: "K. Vaddi, H. Thart Chiang, L.D. Pozzo"
   journal: "RSC Digital Discovery, 1, 502-510 (2022)"
   url: "https://doi.org/10.1039/d2dd00025c"
   open_access: true
@@ -324,7 +346,7 @@
 - number: 78
   year: 2022
   title: "HARDy: Handling Arbitrary Recognition of Data in Python"
-  authors: "M. Politi, A. Moeez, D. Beck, S. Adler, L. Pozzo"
+  authors: "M. Politi, A. Moeez, D. Beck, S. Adler, L.D. Pozzo"
   journal: "Journal of Open Source Software, 7(71), 3829 (2022)"
   url: "https://doi.org/10.21105/joss.03829"
   open_access: true

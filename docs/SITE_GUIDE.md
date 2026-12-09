@@ -78,7 +78,7 @@ Every page file lives in `_pages/` and sets its own `permalink` (the address); `
 | `_layouts/`, `_includes/`, `_sass/` | Templates, shared pieces, styles (§3) | Rendered into pages |
 | `assets/` | Files served as-is: `img/` (by page: `courses/`, `lab/`, `news/<slug>/`, `people/`, `research/`), `interactive/`, `video/`, `css/main.scss` (imports `_sass/main.scss`), `libs/` (Bootstrap, Font Awesome), icons | Yes |
 | `_sources/` | Originals: `images/` (uncropped images, mirroring `assets/img/`), `interactive/<name>/` (figure source code and rebuild scripts), `documents/` (the CV PDF) | No |
-| `_scripts/` | `build.sh`, `check_site.py`, `post_bluesky.py`, `local-build/Gemfile` | No |
+| `_scripts/` | `build.sh`, `check_site.py`, `post_bluesky.py`, `check_publications.py` (+ `publications_ignore.txt`), `local-build/Gemfile` | No |
 | `.claude/skills/` | Claude Code skills for this site (`announce`: social media posts) | No |
 | `docs/` | These guides | No |
 | `Images/` | Raw uploads (git-ignored); never reference it | No |
@@ -238,8 +238,10 @@ Images in the same place must have the same proportions:
 ### Publications
 
 - Newest first, numbered consecutively (newest = highest number).
-- Authors as initials then surname (`H.T. Chiang, L.D. Pozzo`); journal as `Journal, vol(issue), pages (year)`; `url` = `https://doi.org/<doi>`.
-- Only peer-reviewed journal articles (plus the existing SPIE proceedings entry); no abstracts, patents, theses or preprints.
+- Authors as initials then surname (`H.T. Chiang, L.D. Pozzo`). **Prof. Pozzo is always `L.D. Pozzo`** (`D.C. Pozzo` before her 2013 name change), even when the publisher lists "L. Pozzo" or "Lilo Pozzo"; `check_publications.py` does this automatically. Journal as `Journal, vol(issue), pages (year)`; `url` = `https://doi.org/<doi>`.
+- Peer-reviewed journal articles and reviews, plus ASEE (American Society for Engineering Education) conference papers and the existing SPIE proceedings entry. No abstracts, patents, theses, preprints, datasets, software releases, reports or peer-review records.
+- **Finding new papers:** run `_scripts/check_publications.py` (recipe in HOW_TO.md). It lists works in Prof. Pozzo's OpenAlex profile that aren't on the page yet; works the owner decided not to list go in `_scripts/publications_ignore.txt`.
+- **Numbers shift** when an older paper is added (the list is renumbered so the newest has the highest number). Refer to papers by title or DOI in notes, or update the numbers after adding.
 - **Featured on the home page = the six newest papers with `corresponding: true`.** This is automatic: mark each paper where Prof. Pozzo is a corresponding author, and `_includes/publications.html` picks the newest six. Don't hand-pick papers or add `featured` flags. How to decide is in §6.
 - **Open Access badge (`open_access: true`):** only if the journal is fully (gold) open access in the [DOAJ](https://doaj.org) **and** the paper's year is on or after the journal's DOAJ `oa_start` year. Currently qualifying: Digital Discovery (2022+), ACS "Au" journals (e.g. ACS Polymers Au, 2021+), npj Computational Materials, Nature Communications, Photoacoustics (2013+), Ultrasonics Sonochemistry (2021+), Journal of Open Hardware, Journal of Open Source Software. Not Advanced Materials Interfaces before 2023, and never hybrid journals.
 
@@ -262,8 +264,8 @@ Stories can be announced on Prof. Pozzo's Bluesky (`lilopozzo.bsky.social`) and 
 
 | What | Where to get it | How to verify / notes |
 | --- | --- | --- |
-| Publication metadata | Crossref `api.crossref.org/works/<doi>`; Google Scholar profile for discovering new papers | Title must match and Pozzo must be an author. In Oct 2026, 59 of 120 DOIs were wrong (dead or pointing to unrelated papers). Scholar truncates author lists and misattributes some papers. Crossref rate-limits parallel requests, so query one at a time with short pauses. |
-| Corresponding author | Publisher page/PDF (asterisk or envelope), or OpenAlex `api.openalex.org/works/doi:<doi>` → `authorships[].is_corresponding` | Last author is *not* proof. RSC, ACS and IUCr pages block scripts (Cloudflare). Checked for #91 and newer. |
+| Publication metadata | Discovery: OpenAlex, via `_scripts/check_publications.py` (Prof. Pozzo's profile, from ORCID `0000-0001-7104-9061`). Verification: Crossref `api.crossref.org/works/<doi>`. Google Scholar only by eye (no API; blocks scripts) | Title must match and Pozzo must be an author. In Oct 2026, 59 of 120 DOIs were wrong (dead or pointing to unrelated papers). Scholar truncates author lists and misattributes some papers. Crossref rate-limits parallel requests, so query one at a time with short pauses. |
+| Corresponding author | Publisher page/PDF (asterisk or envelope), or OpenAlex `api.openalex.org/works/doi:<doi>` → `authorships[].is_corresponding` | Last author is *not* proof. RSC, ACS and IUCr pages block scripts (Cloudflare). Checked for #92 and newer. |
 | Open access status | DOAJ `doaj.org/api/search/journals/issn:<ISSN>` → `oa_start` | ISSN from Crossref |
 | Dissertations | UW ResearchWorks: `digital.lib.washington.edu/server/api/discover/search/objects?query=<surname>` | Confirm author and advisor; link the `https://hdl.handle.net/1773/…` handle; read `dc.embargo.terms` for access limits. Deposits appear 1–4 months after the defense (5 weeks for Wylie/Benstead, 4 months for Li). |
 | Defense details and abstracts | The department's "Ph.D. Defense Announcement" PDF (owner provides) | Gives the title, date, room and abstract; quote abstracts verbatim |
@@ -294,7 +296,7 @@ Stories can be announced on Prof. Pozzo's Bluesky (`lilopozzo.bsky.social`) and 
 
 Remove each item once it's resolved.
 
-- **Corresponding author for #111 and #108** (Pozzo is last author; no data in OpenAlex), and confirmation for #110 (OpenAlex flags Pozzo; Holmberg is last author).
+- **Corresponding author for #112 and #109** (Pozzo is last author; no data in OpenAlex), and confirmation for #111 (OpenAlex flags Pozzo; Holmberg is last author). Numbers as of Dec 9, 2026.
 - **Community Service Design course:** exact title and a one-line description.
 - **Older defense stories** (Pelkie, Guio, Politi, Scheiwiller, Lachowski) have no dissertation links. They're likely in ResearchWorks. Brenden Pelkie's archived title reads "Automation and Autonomous Experimentation for Sol-Gel Nanomaterial Synthesis", while the story says "Automated and Autonomous Experiments…".
 - **Low-resolution images worth replacing:** `research/emulsions.jpg` (368 px source), `research/ultrasound.jpg` (342 px source), Claire Benstead's group selfie and Karen Li's hooding photo (800 px from LinkedIn).
@@ -310,6 +312,7 @@ Remove each item once it's resolved.
 - **Oct 30, 2026:** interactive pipetting-robot figure (`assets/interactive/pipetting-robot.html`) added to the home page in a sandboxed frame, without a caption. At the owner's request it sits under the group photo at the photo's width; the photo column was widened (intro `col-md-5`, photo `col-md-7`) and the figure trimmed to a square window (`.figure-crop`) so the robot fills it (about 430 px tall at 1280 px).
 - **Oct 30, 2026:** SAXS instrument figure (`assets/interactive/saxs-instrument.html`, drawn open with 90 cm collimation) added; `home_figure` became the list `home_figures`. At the owner's request the photo, robot and SAXS figure are stacked vertically at the photo's width; the SAXS figure uses a trimmed 5:4 window (`.figure-crop--wide`).
 - **Oct 30, 2026:** at the owner's request the home page shows only the SAXS instrument under the group photo; the pipetting robot moved to the Courses page under Surface & Colloid Science (a course's optional `figure` in `_data/settings.yml`, square `.figure-crop` window, half the page width on desktop).
+- **Dec 9, 2026:** `_scripts/check_publications.py` finds new papers in OpenAlex and drafts verified entries; ASEE conference papers are now listed (#82, #123), and "The Power of Tiny Spaces" (#122) was added (Prof. Pozzo is not a corresponding author, per the owner). All entries now list her as L.D. Pozzo, as the owner asked, including eight that showed "L. Pozzo". The Angewandte Chemie German-edition DOI is the same paper as #98 and is not listed twice; a Utah State repository article without a DOI is in `_scripts/publications_ignore.txt`.
 - **Dec 9, 2026:** stories can be announced on Bluesky with `_scripts/post_bluesky.py` (app password in the macOS Keychain) and the `/announce` skill, which also drafts LinkedIn posts for the owner to share; every post needs the owner's approval.
 - The full CV PDF is intentionally not published (it lives in `_sources/documents/`, and `*.pdf` is excluded from the build).
 - **Nov 1, 2026:** repository reorganized for easier editing, with no change to the published site (the built output was compared file by file): pages moved to `_pages/`, guides to `docs/` (recipes from CLAUDE.md into `docs/HOW_TO.md`, a new `docs/DEPLOYMENT.md`), `_image_sources/` renamed `_sources/` (`images/`, `interactive/`, `documents/`), the CV PDF moved there, and `_scripts/build.sh` added for local builds.

@@ -95,6 +95,19 @@ All in `_data/people.yml`; field meanings are in SITE_GUIDE.md §2.
 
 `_data/publications.yml`, newest first, `number` counting up (the newest has the highest number).
 
+**Check for new papers** (OpenAlex) and add them:
+```bash
+python3 _scripts/check_publications.py                                # list works not yet on the page
+python3 _scripts/check_publications.py --add <doi> <doi>              # draft entries, verified on Crossref
+python3 _scripts/check_publications.py --add <doi> <doi> --apply      # write them into publications.yml
+```
+- The list skips works already on the page (by DOI or title, so another edition of a listed paper isn't added twice), types the page doesn't list (preprints, datasets, software, peer-review records, reports), works without a DOI, and anything in `_scripts/publications_ignore.txt`. Add a line there (DOI or OpenAlex `W…` ID, with a comment) for each work you decide not to list.
+- Drafts follow the formats below and suggest `open_access` (DOAJ rule) and `corresponding` (when OpenAlex flags Prof. Pozzo). Confirm corresponding authorship on the publisher's page before keeping it.
+- `--apply` puts each entry at the top of its year and renumbers the list, printing the numbers that changed; update any notes that refer to papers by number.
+- Google Scholar can't be checked this way (no API; it blocks scripts), but it's worth a look by eye now and then.
+
+**Adding a paper by hand:**
+
 - Author format `H.T. Chiang, L.D. Pozzo`; journal format `Journal, vol(issue), pages (year)`; link through `https://doi.org/...`. Confirm the DOI on Crossref (`https://api.crossref.org/works/<doi>`): same title, Pozzo among the authors.
 - Add `corresponding: true` when Prof. Pozzo is a corresponding author (verify it; SITE_GUIDE.md §6). The home page automatically features the six newest such papers.
 - Add `open_access: true` only for fully open-access journals, per the DOAJ rule in SITE_GUIDE.md §5.

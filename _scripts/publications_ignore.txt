@@ -1,0 +1,3 @@
+# Works found by _scripts/check_publications.py that the owner decided not to list.
+# One DOI or OpenAlex work ID (W...) per line; text after # is a comment.
+W7204676560  # Synthesis, Laser Cooling and Optical Levitation of Highly Porous α-NaYF Nanocrystals (Utah State repository, no DOI); owner: don't list (Dec 2026)

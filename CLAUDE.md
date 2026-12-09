@@ -26,7 +26,7 @@ Jekyll site served by GitHub Pages from `main` (https://pozzorg.com, also https:
 | `_layouts/`, `_includes/`, `_sass/` | Templates, shared pieces, styles | rendered into pages |
 | `assets/` | Everything served as-is: `img/`, `interactive/`, `video/`, `css/`, `libs/`, icons | yes |
 | `_sources/` | Originals: uncropped images (`images/`, mirroring `assets/img/`), interactive-figure source code (`interactive/<name>/`), reference documents (`documents/`, e.g. the CV PDF) | no |
-| `_scripts/` | `build.sh` (local build + check), `check_site.py` (link and image checker), `post_bluesky.py` (announce a story on Bluesky), `local-build/Gemfile` | no |
+| `_scripts/` | `build.sh` (local build + check), `check_site.py` (link and image checker), `post_bluesky.py` (announce a story on Bluesky), `check_publications.py` (new papers from OpenAlex; skips works in `publications_ignore.txt`), `local-build/Gemfile` | no |
 | `.claude/skills/` | Claude Code skills for this site (`announce`) | no |
 | `docs/` | Guides for people and agents | no |
 | `Images/` | Raw uploads from the owner; git-ignored; never reference it | no |

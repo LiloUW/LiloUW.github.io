@@ -21,7 +21,7 @@ assets/          files served as-is: img/, interactive/ (animated figures), vide
 _layouts/        page templates          _includes/  shared pieces (header, footer, ...)
 _sass/main.scss  colours and styles
 _sources/        originals, not published: uncropped images, figure source code, the CV PDF
-_scripts/        build.sh (local build + checks), check_site.py, post_bluesky.py (announce stories on Bluesky)
+_scripts/        build.sh (local build + checks), check_site.py, post_bluesky.py (announce stories on Bluesky), check_publications.py (new papers from OpenAlex)
 docs/            the guides listed below
 _config.yml      site title, description and build settings     CNAME  the custom domain
 ```
