@@ -81,7 +81,7 @@ python3 _scripts/post_bluesky.py _posts/<story>.md --text "Post text, up to 300 
 - It refuses text over 300 characters, a story that isn't live yet, or one already announced (`--force` overrides that last check).
 - After posting it prints the post's link and writes it into the story's front matter as `social: bluesky: <link>`. Commit that change.
 
-**Post to LinkedIn:** open `https://www.linkedin.com/sharing/share-offsite/?url=<story link>`, paste the text, add @-tags and post. If you like, add the post's link to the story as `linkedin: <link>` under `social:`.
+**Post to LinkedIn:** open `https://www.linkedin.com/sharing/share-offsite/?url=<story link>` and paste the text. The text ends with a "Learn more:" list of links (the story, plus repositories, papers or other items it mentions); LinkedIn turns them into clickable links. Then post. If you like, add the post's link to the story as `linkedin: <link>` under `social:`.
 
 ## People
 

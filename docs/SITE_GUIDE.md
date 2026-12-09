@@ -249,10 +249,12 @@ Stories can be announced on Prof. Pozzo's Bluesky (`lilopozzo.bsky.social`) and 
 
 - **The website comes first.** Announce only stories that are live on pozzorg.com, and always link to the story.
 - **The owner approves the exact text** of every post before it goes out; nothing is posted automatically.
-- **Same facts as the story:** no added names, titles, @-handles or claims. Name only people the story names; the owner adds LinkedIn @-tags.
+- **Same facts as the story:** no added names, titles, @-handles or claims. Name only people the story names.
 - **Voice:** the group's, as posted from Prof. Pozzo's account ("our lab", "we"); warm and factual, like the stories.
 - **Bluesky:** at most 300 characters (aim for 200–280). The post shows a link card with the story's title, first paragraph and photo, so the text doesn't need the link. No hashtags unless the owner asks.
 - **LinkedIn:** 3–6 short sentences (about 80–200 words) ending with the story link; posted by the owner through LinkedIn's share window. Never automate LinkedIn's website.
+- **Links to digital items:** posts link the repositories, papers (DOI), datasets, software and project pages the story mentions, e.g. Science Jubilee (`https://github.com/machineagency/science-jubilee`). On LinkedIn they go in a short "Learn more:" list after the text (story link first); on Bluesky, only if they fit. Use official links (from the item's own website, or the DOI) and check each one loads.
+- **No `@` tags** on LinkedIn (the owner decided they don't work well); name people and organizations in plain text.
 - **No Twitter/X.**
 - **Record each post** in the story's front matter (`social: bluesky: …`, `linkedin: …`) so no story is announced twice.
 

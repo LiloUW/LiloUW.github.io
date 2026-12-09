@@ -16,7 +16,8 @@ Rules for the wording are in `docs/SITE_GUIDE.md` §5, "Social media posts"; the
 3. **Read the story** and the social-media rules in SITE_GUIDE.md §5.
 4. **Draft both posts** from the story's own facts only:
    - **Bluesky:** at most 300 characters including spaces (aim for 200–280), no link needed (the script adds a link card with the story's title, summary and photo). Prof. Pozzo's account posts it, so write as the group ("our lab", "we").
-   - **LinkedIn:** 3–6 short sentences (about 80–200 words), ending with the story link. Mention people by name as the story does; the owner adds @-tags in LinkedIn.
+   - **LinkedIn:** 3–6 short sentences (about 80–200 words), mentioning people by name as the story does (no `@` tags), then a short "Learn more:" list of links: the story first, then the **digital items the story mentions**: code repositories (e.g. Science Jubilee, `https://github.com/machineagency/science-jubilee`), papers (`https://doi.org/...`), datasets, software, project pages. Use each item's official link, found from its own website or the group's publications, and check that it loads (`gh api repos/<owner>/<repo>` for GitHub, Crossref for DOIs, `curl` for pages). One per line as `Name: link`; never ` | `.
+   - **Links on Bluesky:** the link card already points to the story. Add one key link (e.g. a repository) only if the text still fits in 300 characters.
 5. **Show the drafts and ask for approval** (or edits). Don't post on a vague "looks good" to only one of them; confirm which posts to send.
 6. **Bluesky, once approved:** save the approved text to a file in the scratchpad and run, from the repository root:
    ```bash
@@ -28,12 +29,12 @@ Rules for the wording are in `docs/SITE_GUIDE.md` §5, "Social media posts"; the
    ```bash
    open "https://www.linkedin.com/sharing/share-offsite/?url=<URL-encoded story link>"
    ```
-   Don't automate LinkedIn's website or work around its bot checks. If the owner sends the post's link afterwards, add it to the story's front matter as `social: linkedin: <link>`.
+   On a Mac, also put the text on the clipboard (`pbcopy < <file>`) so the owner can paste it. Don't automate LinkedIn's website or work around its bot checks. If the owner sends the post's link afterwards, add it to the story's front matter as `social: linkedin: <link>`.
 8. **Record it.** Stage the story file (with its new `social:` links) and ask before committing and pushing, as for any change.
 
 ## Don't
 
 - Post anything the owner hasn't approved, or change approved text without asking.
-- Add facts, names, @-handles or hashtags that aren't in the story or given by the owner.
+- Add facts, names, @-tags or hashtags that aren't in the story or given by the owner, or links that aren't official or don't load.
 - Mention or link Twitter/X.
 - Announce a story that isn't live on the website.
