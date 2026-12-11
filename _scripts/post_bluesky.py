@@ -13,9 +13,10 @@ Without --yes nothing is sent: the script prints exactly what would be posted an
 With --yes it posts, prints the post's link, and records it in the story's front matter
 (`social: bluesky: <link>`), so the same story is never announced twice (override with --force).
 
-The first post is the text plus a link card for the story (title, first paragraph, main photo). With
---embed photo it is the text plus the photo with its alt text instead, and the story link is
-appended to the text.
+By default the first post is the text plus the story's photo (with its alt text) and no link to the
+story (the owner's rule: link the story only when it has more to say than the post). --link adds the
+story link to the end of the first post; --embed card shows a link card for the story (title, first
+paragraph, photo) instead of the photo.
 
 Login: a Bluesky app password (Settings > Privacy and security > App passwords), kept in the macOS
 Keychain under the service name "pozzo-site-bluesky" with the handle as the account:
@@ -166,8 +167,9 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--text", action="append", help="the post text; repeat for each post of a thread")
     g.add_argument("--text-file", help='file holding the post text; separate thread posts with a line "==="')
-    ap.add_argument("--embed", choices=["card", "photo"], default="card",
-                    help="card: link card with title, summary and photo (default); photo: the photo with alt text, link in the text")
+    ap.add_argument("--embed", choices=["card", "photo"], default="photo",
+                    help="photo: the story's photo with alt text (default); card: link card for the story (title, summary, photo)")
+    ap.add_argument("--link", action="store_true", help="with --embed photo, add the story link to the end of the first post")
     ap.add_argument("--yes", action="store_true", help="actually post (otherwise preview only)")
     ap.add_argument("--force", action="store_true", help="post even if the story was already announced")
     ap.add_argument("--no-record", action="store_true", help="don't write the post link into the story's front matter")
@@ -178,7 +180,7 @@ def main():
         texts = [t.strip() for t in a.text]
     else:
         texts = [t.strip() for t in re.split(r"^===\s*$", open(a.text_file, encoding="utf-8").read(), flags=re.M)]
-    if a.embed == "photo" and url not in texts[0]:
+    if a.embed == "photo" and a.link and url not in texts[0]:
         texts[0] = f"{texts[0]}\n\n{url}"
     image = fm.get("image")
 

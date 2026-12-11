@@ -63,7 +63,7 @@ Abstract paragraph(s)...
 
 ## Announce a story on social media
 
-Once a story is live on the website, it can be announced on Bluesky (posted by a script) and LinkedIn (posted by you through LinkedIn's share window). The rules for the wording are in SITE_GUIDE.md §5, "Social media posts". In Claude Code, `/announce` (or "announce the latest story") drafts both posts, shows them to you, and posts only what you approve.
+Once a story is live on the website, it can be announced on Bluesky (posted by a script) and LinkedIn (posted by you in LinkedIn's post window). Both posts carry the story's photo and are written in your first person; they link the website story only when it has more to say than the post. The rules for the wording are in SITE_GUIDE.md §5, "Social media posts". In Claude Code, `/announce` (or "announce the latest story") drafts both posts, shows them to you, and posts only what you approve.
 
 **One-time setup (Bluesky).** In Bluesky, go to Settings → Privacy and security → App passwords and create one (e.g. "pozzo website"). Then, in Terminal, store it in the Mac's Keychain; the command asks for the password, so it never appears on screen or in the chat:
 ```bash
@@ -77,13 +77,13 @@ python3 _scripts/post_bluesky.py _posts/<story>.md --text "Post text, up to 300 
 python3 _scripts/post_bluesky.py _posts/<story>.md --text "Post text, up to 300 characters" --yes    # post
 python3 _scripts/post_bluesky.py _posts/<story>.md --text "First post" --text "Reply" --text "Reply"  # a thread (preview)
 ```
-- **Threads:** give `--text` once per post, or put the posts in a text file (`--text-file`) separated by a line holding only `===`. The first post carries the link card; the others are replies under it. At most 4 posts (house rule; 2–3 is typical).
-- Without `--yes` nothing is sent: it shows the text, its length, the link card and whether the story is live.
-- The post shows a link card with the story's title, first paragraph and main photo. `--embed photo` posts the photo itself (with its alt text) and adds the story link to the text instead.
+- **Threads:** give `--text` once per post, or put the posts in a text file (`--text-file`) separated by a line holding only `===`. The first post carries the photo; the others are replies under it. At most 4 posts (house rule; 2–3 is typical).
+- Without `--yes` nothing is sent: it shows the text, its length, what's attached and whether the story is live.
+- By default the first post carries the story's photo with its alt text, and no story link. `--link` adds the story link to the end of the first post; `--embed card` shows a link card for the story (title, first paragraph, photo) instead of the photo. Use either only when the story says more than the post.
 - It refuses a post over 300 characters, a thread over 4 posts, a story that isn't live yet, or one already announced (`--force` overrides that last check).
 - After posting it prints each post's link and writes the first post's link into the story's front matter as `social: bluesky: <link>`. Commit that change.
 
-**Post to LinkedIn:** open `https://www.linkedin.com/sharing/share-offsite/?url=<story link>` and paste the text. The text ends with a "Learn more:" list of links (the story, plus repositories, papers or other items it mentions); LinkedIn turns them into clickable links. Then post. If you like, add the post's link to the story as `linkedin: <link>` under `social:`.
+**Post to LinkedIn:** open LinkedIn's post window (`https://www.linkedin.com/feed/?shareActive=true`), paste the text, and drag in the story's photo (`assets/img/news/<slug>/01.jpg`; `open -R <file>` shows it in Finder). Links to papers or repositories can go in the text or a short "Learn more:" list at the end; add the story link only if the story says more than the post. Then post. If you like, add the post's link to the story as `linkedin: <link>` under `social:`.
 
 ## People
 

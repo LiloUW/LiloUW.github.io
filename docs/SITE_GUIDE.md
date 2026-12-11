@@ -35,7 +35,7 @@ These are explicit requests from Prof. Pozzo's group. Follow them on every updat
 9. **Check before reporting done:** build with `_scripts/build.sh` (it runs `_scripts/check_site.py`) and screenshot changed pages (§8).
 10. **Don't commit or push without asking**, and start every session with `git pull --ff-only` (§8).
 11. **Alumni are listed without photos**, and the full CV PDF is not published (§10).
-12. **Social media posts (Bluesky, LinkedIn) announce stories that are already live**, link back to the website, and go out only after the owner approves the exact text (§5, "Social media posts").
+12. **Social media posts (Bluesky, LinkedIn) announce stories that are already live**, carry the story's photo, and go out only after the owner approves the exact text (§5, "Social media posts").
 
 ## 1. How the site works
 
@@ -249,14 +249,15 @@ Images in the same place must have the same proportions:
 
 Stories can be announced on Prof. Pozzo's Bluesky (`lilopozzo.bsky.social`) and LinkedIn, with the `/announce` skill (`.claude/skills/announce/`) or the recipe in HOW_TO.md.
 
-- **The website comes first.** Announce only stories that are live on pozzorg.com, and always link to the story.
+- **The website comes first.** Announce only stories that are live on pozzorg.com.
+- **Photo, not a link:** attach the story's photo to the post itself. Link the website story only when it holds more than the post says (e.g. a long story, an abstract, a gallery); a short story that the post fully covers needs no link (owner's decision, Dec 10, 2026).
 - **The owner approves the exact text** of every post before it goes out; nothing is posted automatically.
 - **Same facts as the story:** no added names, titles, @-handles or claims. Name only people the story names.
-- **Voice:** warm, friendly and factual, like the stories. **Bluesky is Prof. Pozzo's personal account, so Bluesky posts are in her first person** ("I", "my students", "our group"); she uses she/her. LinkedIn posts use the group's voice ("our lab", "we") unless the owner asks otherwise.
-- **Bluesky:** at most 300 characters per post (aim for 200–280). The first post shows a link card with the story's title, first paragraph and photo, so the text doesn't need the link. No hashtags unless the owner asks.
+- **Voice:** warm, friendly and factual, like the stories. **Both accounts are Prof. Pozzo's personal ones, so Bluesky and LinkedIn posts are in her first person** ("I", "my students", "our group"); she uses she/her. The two posts use similar language; LinkedIn can be a little longer.
+- **Bluesky:** at most 300 characters per post (aim for 200–280). The first post carries the story's photo (the script's default); use a link card or add the story link only when the story has more to say. No hashtags unless the owner asks.
 - **Bluesky threads:** when a story has more to say, post a short thread: the first post plus replies to it, typically 2–3 posts and **never more than 4**. Each post should read well on its own; links to papers or repositories fit well in a reply. The script enforces the limit.
-- **LinkedIn:** 3–6 short sentences (about 80–200 words) ending with the story link; posted by the owner through LinkedIn's share window. Never automate LinkedIn's website.
-- **Links to digital items:** posts link the repositories, papers (DOI), datasets, software and project pages the story mentions, e.g. Science Jubilee (`https://github.com/machineagency/science-jubilee`). On LinkedIn they go in a short "Learn more:" list after the text (story link first); on Bluesky, only if they fit. Use official links (from the item's own website, or the DOI) and check each one loads.
+- **LinkedIn:** 3–6 short sentences (about 80–200 words), similar to the Bluesky text, with the story's photo attached; posted by the owner in LinkedIn's post window (Claude opens it, puts the text on the clipboard and shows the photo in Finder to drag in). Never automate LinkedIn's website.
+- **Links to digital items:** posts link the repositories, papers (DOI), datasets, software and project pages the story mentions, e.g. Science Jubilee (`https://github.com/machineagency/science-jubilee`). Put them in the text or, on LinkedIn, a short "Learn more:" list at the end (the story link only if it adds more); on Bluesky, in the text or a reply. Use official links (from the item's own website, or the DOI) and check each one loads.
 - **No `@` tags** on LinkedIn (the owner decided they don't work well); name people and organizations in plain text.
 - **No Twitter/X.**
 - **Record each post** in the story's front matter (`social: bluesky: …`, `linkedin: …`) so no story is announced twice.
@@ -314,6 +315,7 @@ Remove each item once it's resolved.
 - **Oct 30, 2026:** SAXS instrument figure (`assets/interactive/saxs-instrument.html`, drawn open with 90 cm collimation) added; `home_figure` became the list `home_figures`. At the owner's request the photo, robot and SAXS figure are stacked vertically at the photo's width; the SAXS figure uses a trimmed 5:4 window (`.figure-crop--wide`).
 - **Oct 30, 2026:** at the owner's request the home page shows only the SAXS instrument under the group photo; the pipetting robot moved to the Courses page under Surface & Colloid Science (a course's optional `figure` in `_data/settings.yml`, square `.figure-crop` window, half the page width on desktop).
 - **Dec 9, 2026:** `_scripts/check_publications.py` finds new papers in OpenAlex and drafts verified entries; ASEE conference papers are now listed (#82, #123), and "The Power of Tiny Spaces" (#122) was added (Prof. Pozzo is not a corresponding author, per the owner). All entries now list her as L.D. Pozzo, as the owner asked, including eight that showed "L. Pozzo". The Angewandte Chemie German-edition DOI is the same paper as #98 and is not listed twice; a Utah State repository article without a DOI is in `_scripts/publications_ignore.txt`.
+- **Dec 10, 2026:** posts attach the story's photo and link the website story only when it says more than the post; LinkedIn posts are also in Prof. Pozzo's first person, in language similar to the Bluesky post.
 - **Dec 10, 2026:** Bluesky posts are written in Prof. Pozzo's first person (her personal account) and may be threads of 2–3 posts, at most 4 (`post_bluesky.py` posts replies and enforces the limit).
 - **Dec 9, 2026:** stories can be announced on Bluesky with `_scripts/post_bluesky.py` (app password in the macOS Keychain) and the `/announce` skill, which also drafts LinkedIn posts for the owner to share; every post needs the owner's approval.
 - The full CV PDF is intentionally not published (it lives in `_sources/documents/`, and `*.pdf` is excluded from the build).
