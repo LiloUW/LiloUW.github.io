@@ -75,11 +75,13 @@ To replace it later, delete it with `security delete-generic-password -s pozzo-s
 ```bash
 python3 _scripts/post_bluesky.py _posts/<story>.md --text "Post text, up to 300 characters"          # preview
 python3 _scripts/post_bluesky.py _posts/<story>.md --text "Post text, up to 300 characters" --yes    # post
+python3 _scripts/post_bluesky.py _posts/<story>.md --text "First post" --text "Reply" --text "Reply"  # a thread (preview)
 ```
+- **Threads:** give `--text` once per post, or put the posts in a text file (`--text-file`) separated by a line holding only `===`. The first post carries the link card; the others are replies under it. At most 4 posts (house rule; 2–3 is typical).
 - Without `--yes` nothing is sent: it shows the text, its length, the link card and whether the story is live.
 - The post shows a link card with the story's title, first paragraph and main photo. `--embed photo` posts the photo itself (with its alt text) and adds the story link to the text instead.
-- It refuses text over 300 characters, a story that isn't live yet, or one already announced (`--force` overrides that last check).
-- After posting it prints the post's link and writes it into the story's front matter as `social: bluesky: <link>`. Commit that change.
+- It refuses a post over 300 characters, a thread over 4 posts, a story that isn't live yet, or one already announced (`--force` overrides that last check).
+- After posting it prints each post's link and writes the first post's link into the story's front matter as `social: bluesky: <link>`. Commit that change.
 
 **Post to LinkedIn:** open `https://www.linkedin.com/sharing/share-offsite/?url=<story link>` and paste the text. The text ends with a "Learn more:" list of links (the story, plus repositories, papers or other items it mentions); LinkedIn turns them into clickable links. Then post. If you like, add the post's link to the story as `linkedin: <link>` under `social:`.
 

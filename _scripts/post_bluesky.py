@@ -4,12 +4,16 @@
 Usage:
   python3 _scripts/post_bluesky.py _posts/<story>.md --text "Post text"            # preview only
   python3 _scripts/post_bluesky.py _posts/<story>.md --text-file draft.txt --yes   # post it
+  python3 _scripts/post_bluesky.py _posts/<story>.md --text "First" --text "Reply"  # a thread
+
+A thread is the first post plus replies to it, at most 4 posts in all (house rule; 2-3 is typical).
+Give --text once per post, or separate the posts in a text file with a line holding only "===".
 
 Without --yes nothing is sent: the script prints exactly what would be posted and checks it.
 With --yes it posts, prints the post's link, and records it in the story's front matter
 (`social: bluesky: <link>`), so the same story is never announced twice (override with --force).
 
-The post is the text plus a link card for the story (title, first paragraph, main photo). With
+The first post is the text plus a link card for the story (title, first paragraph, main photo). With
 --embed photo it is the text plus the photo with its alt text instead, and the story link is
 appended to the text.
 
@@ -35,6 +39,7 @@ SITE = "https://pozzorg.com"
 PDS = os.environ.get("BLUESKY_PDS", "https://bsky.social")
 KEYCHAIN_SERVICE = "pozzo-site-bluesky"
 MAX_CHARS = 300          # Bluesky's limit (in graphemes; code points are a close, safe count here)
+MAX_POSTS = 4            # house rule: a thread is at most 4 posts (docs/SITE_GUIDE.md, Social media posts)
 MAX_BLOB = 950_000       # Bluesky rejects images over about 976 kB
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -159,8 +164,8 @@ def main():
     ap = argparse.ArgumentParser(description="Announce a news story on Bluesky (preview unless --yes).")
     ap.add_argument("story", help="path to the story, e.g. _posts/2026-12-03-prof-kurihara-visits-the-lab.md")
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--text", help="the post text")
-    g.add_argument("--text-file", help="file holding the post text")
+    g.add_argument("--text", action="append", help="the post text; repeat for each post of a thread")
+    g.add_argument("--text-file", help='file holding the post text; separate thread posts with a line "==="')
     ap.add_argument("--embed", choices=["card", "photo"], default="card",
                     help="card: link card with title, summary and photo (default); photo: the photo with alt text, link in the text")
     ap.add_argument("--yes", action="store_true", help="actually post (otherwise preview only)")
@@ -169,18 +174,24 @@ def main():
     a = ap.parse_args()
 
     fm, body, url, posted = read_story(a.story)
-    text = (a.text if a.text is not None else open(a.text_file, encoding="utf-8").read()).strip()
-    if a.embed == "photo" and url not in text:
-        text = f"{text}\n\n{url}"
+    if a.text is not None:
+        texts = [t.strip() for t in a.text]
+    else:
+        texts = [t.strip() for t in re.split(r"^===\s*$", open(a.text_file, encoding="utf-8").read(), flags=re.M)]
+    if a.embed == "photo" and url not in texts[0]:
+        texts[0] = f"{texts[0]}\n\n{url}"
     image = fm.get("image")
 
     problems = []
     if posted and not a.force:
         problems.append(f"already announced: {posted} (use --force to post again)")
-    if len(text) > MAX_CHARS:
-        problems.append(f"text is {len(text)} characters; Bluesky allows {MAX_CHARS}")
-    if not text:
-        problems.append("text is empty")
+    if len(texts) > MAX_POSTS:
+        problems.append(f"{len(texts)} posts; a thread is at most {MAX_POSTS}")
+    for i, t in enumerate(texts, 1):
+        if len(t) > MAX_CHARS:
+            problems.append(f"post {i} is {len(t)} characters; Bluesky allows {MAX_CHARS}")
+        if not t:
+            problems.append(f"post {i} is empty")
     if not image:
         problems.append("the story has no `image` to show")
     live = is_live(url)
@@ -193,7 +204,9 @@ def main():
         print(f"Card:   {fm.get('title', '')} / {summary(body)}")
     else:
         print(f"Alt:    {fm.get('image_alt', fm.get('title', ''))}")
-    print(f"Text ({len(text)}/{MAX_CHARS}):\n---\n{text}\n---")
+    for i, t in enumerate(texts, 1):
+        label = f"Post {i}/{len(texts)}" if len(texts) > 1 else "Text"
+        print(f"{label} ({len(t)}/{MAX_CHARS}):\n---\n{t}\n---")
     if problems:
         fail("; ".join(problems))
     if not a.yes:
@@ -213,14 +226,24 @@ def main():
         if w and h:
             img["aspectRatio"] = {"width": w, "height": h}
         embed = {"$type": "app.bsky.embed.images", "images": [img]}
-    record = {"$type": "app.bsky.feed.post", "text": text, "langs": ["en"], "embed": embed,
-              "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")}
-    facets = link_facets(text)
-    if facets:
-        record["facets"] = facets
-    res = xrpc("com.atproto.repo.createRecord", token, body={"repo": did, "collection": "app.bsky.feed.post", "record": record})
-    link = f"https://bsky.app/profile/{sess.get('handle', handle)}/post/{res['uri'].rsplit('/', 1)[1]}"
-    print(f"Posted: {link}")
+    root = parent = None
+    for i, t in enumerate(texts):
+        record = {"$type": "app.bsky.feed.post", "text": t, "langs": ["en"],
+                  "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")}
+        if i == 0:
+            record["embed"] = embed           # the link card (or photo) goes on the first post only
+        else:
+            record["reply"] = {"root": root, "parent": parent}
+        facets = link_facets(t)
+        if facets:
+            record["facets"] = facets
+        res = xrpc("com.atproto.repo.createRecord", token, body={"repo": did, "collection": "app.bsky.feed.post", "record": record})
+        ref = {"uri": res["uri"], "cid": res["cid"]}
+        root, parent = root or ref, ref
+        post_link = f"https://bsky.app/profile/{sess.get('handle', handle)}/post/{res['uri'].rsplit('/', 1)[1]}"
+        if i == 0:
+            link = post_link
+        print(f"Posted {i + 1}/{len(texts)}: {post_link}")
 
     if not a.no_record:
         record_link(a.story, link)

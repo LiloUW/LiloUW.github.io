@@ -3,6 +3,8 @@ title: "Prof. Pozzo Gives Her Last Lecture at UW Chemical Engineering"
 image: /assets/img/news/last-lecture-at-uw/01.jpg
 image_alt: "Prof. Pozzo takes a selfie at the front of a classroom, with her students smiling from their desks"
 image_caption: "One last class selfie with the senior Colloids and Surfaces students, December 10, 2026."
+social:
+  bluesky: https://bsky.app/profile/lilopozzo.bsky.social/post/3n4e777jxzb2z
 ---
 
 On December 10, 2026, Prof. Lilo D. Pozzo gave her last lecture at UW Chemical Engineering! She wrapped up her senior Colloids and Surfaces course with a class on colloidal forces and electrokinetics.

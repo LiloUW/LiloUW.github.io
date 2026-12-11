@@ -15,8 +15,9 @@ Rules for the wording are in `docs/SITE_GUIDE.md` §5, "Social media posts"; the
 2. **Check it's live.** The script's preview checks this; if the story isn't live yet, it must be committed, pushed and deployed first.
 3. **Read the story** and the social-media rules in SITE_GUIDE.md §5.
 4. **Draft both posts** from the story's own facts only:
-   - **Bluesky:** at most 300 characters including spaces (aim for 200–280), no link needed (the script adds a link card with the story's title, summary and photo). Prof. Pozzo's account posts it, so write as the group ("our lab", "we").
-   - **LinkedIn:** 3–6 short sentences (about 80–200 words), mentioning people by name as the story does (no `@` tags), then a short "Learn more:" list of links: the story first, then the **digital items the story mentions**: code repositories (e.g. Science Jubilee, `https://github.com/machineagency/science-jubilee`), papers (`https://doi.org/...`), datasets, software, project pages. Use each item's official link, found from its own website or the group's publications, and check that it loads (`gh api repos/<owner>/<repo>` for GitHub, Crossref for DOIs, `curl` for pages). One per line as `Name: link`; never ` | `.
+   - **Bluesky:** at most 300 characters including spaces (aim for 200–280), no link needed (the script adds a link card with the story's title, summary and photo). It's Prof. Pozzo's personal account, so write in her first person ("I", "my students", "our group"; she uses she/her), friendly and warm.
+   - **Bluesky thread (optional):** if the story has more to tell, write 2–3 posts (never more than 4): the first post plus replies. Each post ≤300 characters and readable on its own; links to papers or repositories go well in a reply. In the text file, separate the posts with a line holding only `===`.
+   - **LinkedIn:** in the group's voice ("our lab", "we"); 3–6 short sentences (about 80–200 words), mentioning people by name as the story does (no `@` tags), then a short "Learn more:" list of links: the story first, then the **digital items the story mentions**: code repositories (e.g. Science Jubilee, `https://github.com/machineagency/science-jubilee`), papers (`https://doi.org/...`), datasets, software, project pages. Use each item's official link, found from its own website or the group's publications, and check that it loads (`gh api repos/<owner>/<repo>` for GitHub, Crossref for DOIs, `curl` for pages). One per line as `Name: link`; never ` | `.
    - **Links on Bluesky:** the link card already points to the story. Add one key link (e.g. a repository) only if the text still fits in 300 characters.
 5. **Show the drafts and ask for approval** (or edits). Don't post on a vague "looks good" to only one of them; confirm which posts to send.
 6. **Bluesky, once approved:** save the approved text to a file in the scratchpad and run, from the repository root:
@@ -24,7 +25,7 @@ Rules for the wording are in `docs/SITE_GUIDE.md` §5, "Social media posts"; the
    python3 _scripts/post_bluesky.py _posts/<story>.md --text-file <file>          # preview: check the output
    python3 _scripts/post_bluesky.py _posts/<story>.md --text-file <file> --yes    # post
    ```
-   The script refuses text over 300 characters, a story that isn't live, or one already announced. It prints the post link and writes it into the story's front matter (`social: bluesky: <link>`). If it reports no login, give the owner the Keychain command from HOW_TO.md; never ask for the password in the chat.
+   The script refuses a post over 300 characters, a thread over 4 posts, a story that isn't live, or one already announced. It prints the post link and writes it into the story's front matter (`social: bluesky: <link>`). If it reports no login, give the owner the Keychain command from HOW_TO.md; never ask for the password in the chat.
 7. **LinkedIn, once approved:** open LinkedIn's share window with the story link filled in, and give the owner the text to paste:
    ```bash
    open "https://www.linkedin.com/sharing/share-offsite/?url=<URL-encoded story link>"
