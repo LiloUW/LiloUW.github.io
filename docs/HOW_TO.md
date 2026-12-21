@@ -80,6 +80,7 @@ python3 _scripts/post_bluesky.py _posts/<story>.md --text "First post" --text "R
 - **Threads:** give `--text` once per post, or put the posts in a text file (`--text-file`) separated by a line holding only `===`. The first post carries the photo; the others are replies under it. At most 4 posts (house rule; 2–3 is typical).
 - Without `--yes` nothing is sent: it shows the text, its length, what's attached and whether the story is live.
 - By default the first post carries the story's photo with its alt text, and no story link. `--link` adds the story link to the end of the first post; `--embed card` shows a link card for the story (title, first paragraph, photo) instead of the photo. Use either only when the story says more than the post.
+- **Video:** add `--video assets/video/<name>.mp4 --video-alt "What the video shows"`. Bluesky takes one attachment per post, so the video goes on the last post of the thread (`--video-post N` picks another; on post 1 it replaces the photo). No need to convert to GIF; use MP4, under 50 MB.
 - It refuses a post over 300 characters, a thread over 4 posts, a story that isn't live yet, or one already announced (`--force` overrides that last check).
 - After posting it prints each post's link and writes the first post's link into the story's front matter as `social: bluesky: <link>`. Commit that change.
 

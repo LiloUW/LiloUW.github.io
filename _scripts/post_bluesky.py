@@ -18,6 +18,10 @@ story (the owner's rule: link the story only when it has more to say than the po
 story link to the end of the first post; --embed card shows a link card for the story (title, first
 paragraph, photo) instead of the photo.
 
+--video FILE.mp4 --video-alt "..." adds a video. A Bluesky post holds one attachment, so the video goes
+on the last post of the thread (or --video-post N); on post 1 it replaces the photo. The video is
+uploaded and processed before anything is posted, so a failed upload leaves no half-posted thread.
+
 Login: a Bluesky app password (Settings > Privacy and security > App passwords), kept in the macOS
 Keychain under the service name "pozzo-site-bluesky" with the handle as the account:
   security add-generic-password -s pozzo-site-bluesky -a <handle> -w
@@ -33,7 +37,9 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 SITE = "https://pozzorg.com"
@@ -42,6 +48,8 @@ KEYCHAIN_SERVICE = "pozzo-site-bluesky"
 MAX_CHARS = 300          # Bluesky's limit (in graphemes; code points are a close, safe count here)
 MAX_POSTS = 4            # house rule: a thread is at most 4 posts (docs/SITE_GUIDE.md, Social media posts)
 MAX_BLOB = 950_000       # Bluesky rejects images over about 976 kB
+MAX_VIDEO = 50_000_000   # stay well under Bluesky's video size limit
+VIDEO_HOST = "https://video.bsky.app"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -137,6 +145,60 @@ def xrpc(method, token=None, body=None, raw=None, ctype="application/json"):
         fail(f"{method} failed ({e.code}): {e.read().decode(errors='replace')}")
 
 
+def call(url, token, raw=None, ctype=None):
+    """GET (or POST raw bytes) and return (HTTP status, parsed JSON)."""
+    req = urllib.request.Request(url, data=raw, method="POST" if raw is not None else "GET")
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    if ctype:
+        req.add_header("Content-Type", ctype)
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return r.status, json.load(r)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode(errors="replace")
+        try:
+            return e.code, json.loads(detail)
+        except ValueError:
+            return e.code, {"error": detail[:300]}
+
+
+def service_token(token, aud, lxm):
+    """A short-lived token that lets the video service act for the account, for one method only."""
+    q = urllib.parse.urlencode({"aud": aud, "lxm": lxm, "exp": int(time.time()) + 1500})
+    status, r = call(f"{PDS}/xrpc/com.atproto.server.getServiceAuth?{q}", token)
+    if status != 200:
+        fail(f"getServiceAuth failed ({status}): {r}")
+    return r["token"]
+
+
+def upload_video(sess, path):
+    """Upload an MP4 to Bluesky's video service, wait for processing, and return its blob."""
+    pds = next((s["serviceEndpoint"] for s in sess.get("didDoc", {}).get("service", []) if s.get("id") == "#atproto_pds"), PDS)
+    auth = service_token(sess["accessJwt"], "did:web:" + urllib.parse.urlparse(pds).netloc, "com.atproto.repo.uploadBlob")
+    q = urllib.parse.urlencode({"did": sess["did"], "name": os.path.basename(path)})
+    status, r = call(f"{VIDEO_HOST}/xrpc/app.bsky.video.uploadVideo?{q}", auth, open(path, "rb").read(), "video/mp4")
+    job = r.get("jobStatus", r)
+    if not job.get("jobId"):          # an already uploaded video answers 409 but still gives its jobId
+        fail(f"video upload failed ({status}): {r}")
+    for _ in range(90):
+        if job.get("blob"):
+            return job["blob"]
+        if job.get("state") == "JOB_STATE_FAILED":
+            fail(f"video processing failed: {job.get('error') or job.get('message')}")
+        time.sleep(2)
+        status, r = call(f"{VIDEO_HOST}/xrpc/app.bsky.video.getJobStatus?" + urllib.parse.urlencode({"jobId": job["jobId"]}), None)
+        if status == 200:
+            job = r["jobStatus"]
+    fail("video processing took too long; nothing was posted")
+
+
+def video_size(path):
+    out = subprocess.run(["mdls", "-name", "kMDItemPixelWidth", "-name", "kMDItemPixelHeight", path], capture_output=True, text=True).stdout
+    size = dict(re.findall(r"kMDItemPixel(Width|Height)\s*=\s*(\d+)", out))
+    return (int(size["Width"]), int(size["Height"])) if len(size) == 2 else None
+
+
 def link_facets(text):
     """Make every http(s) link in the text clickable (facets count UTF-8 bytes)."""
     facets = []
@@ -170,6 +232,9 @@ def main():
     ap.add_argument("--embed", choices=["card", "photo"], default="photo",
                     help="photo: the story's photo with alt text (default); card: link card for the story (title, summary, photo)")
     ap.add_argument("--link", action="store_true", help="with --embed photo, add the story link to the end of the first post")
+    ap.add_argument("--video", help="an MP4 to attach to one post of the thread")
+    ap.add_argument("--video-alt", help="description of the video for people who can't see it (required with --video)")
+    ap.add_argument("--video-post", type=int, help="which post gets the video (default: the last)")
     ap.add_argument("--yes", action="store_true", help="actually post (otherwise preview only)")
     ap.add_argument("--force", action="store_true", help="post even if the story was already announced")
     ap.add_argument("--no-record", action="store_true", help="don't write the post link into the story's front matter")
@@ -194,15 +259,32 @@ def main():
             problems.append(f"post {i} is {len(t)} characters; Bluesky allows {MAX_CHARS}")
         if not t:
             problems.append(f"post {i} is empty")
-    if not image:
+    vpost = (a.video_post or len(texts)) if a.video else None
+    if a.video:
+        if not a.video.lower().endswith(".mp4") or not os.path.isfile(a.video):
+            problems.append(f"--video must be an existing .mp4 file: {a.video}")
+        elif os.path.getsize(a.video) > MAX_VIDEO:
+            problems.append(f"the video is over {MAX_VIDEO // 1_000_000} MB; compress it first")
+        if not a.video_alt:
+            problems.append("--video needs --video-alt")
+        if not 1 <= vpost <= len(texts):
+            problems.append(f"--video-post must be 1 to {len(texts)}")
+    if not image and vpost != 1:
         problems.append("the story has no `image` to show")
     live = is_live(url)
     if not live:
         problems.append(f"the story is not live yet at {url} (push it and wait for the deploy)")
 
     print(f"Story:  {fm.get('title', '?')}\nLink:   {url} ({'live' if live else 'NOT live'})")
-    print(f"Embed:  {a.embed}" + (f" ({image})" if image else ""))
-    if a.embed == "card":
+    if a.video:
+        print(f"Video:  {a.video} on post {vpost}/{len(texts)}\nV. alt: {a.video_alt}")
+    if vpost == 1:
+        print("Embed:  the video (no photo or card)")
+    else:
+        print(f"Embed:  {a.embed}" + (f" ({image})" if image else ""))
+    if vpost == 1:
+        pass
+    elif a.embed == "card":
         print(f"Card:   {fm.get('title', '')} / {summary(body)}")
     else:
         print(f"Alt:    {fm.get('image_alt', fm.get('title', ''))}")
@@ -218,9 +300,18 @@ def main():
     handle, password = credentials()
     sess = xrpc("com.atproto.server.createSession", body={"identifier": handle, "password": password})
     token, did = sess["accessJwt"], sess["did"]
-    data, w, h = image_bytes(image)
-    blob = xrpc("com.atproto.repo.uploadBlob", token, raw=data, ctype="image/jpeg")["blob"]
-    if a.embed == "card":
+    video = None
+    if a.video:
+        video = {"$type": "app.bsky.embed.video", "video": upload_video(sess, a.video), "alt": a.video_alt}
+        size = video_size(a.video)
+        if size:
+            video["aspectRatio"] = {"width": size[0], "height": size[1]}
+    if vpost != 1:
+        data, w, h = image_bytes(image)
+        blob = xrpc("com.atproto.repo.uploadBlob", token, raw=data, ctype="image/jpeg")["blob"]
+    if vpost == 1:
+        embed = video
+    elif a.embed == "card":
         embed = {"$type": "app.bsky.embed.external",
                  "external": {"uri": url, "title": fm.get("title", ""), "description": summary(body), "thumb": blob}}
     else:
@@ -236,6 +327,8 @@ def main():
             record["embed"] = embed           # the link card (or photo) goes on the first post only
         else:
             record["reply"] = {"root": root, "parent": parent}
+            if vpost == i + 1:
+                record["embed"] = video
         facets = link_facets(t)
         if facets:
             record["facets"] = facets
