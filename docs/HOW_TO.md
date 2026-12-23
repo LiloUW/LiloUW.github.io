@@ -9,7 +9,7 @@ Every recipe ends the same way: **build and check** (last section), then commit 
 | Add a news story | new file in `_posts/` + photos in `assets/img/news/<slug>/` | [News story](#add-a-news-story) |
 | Announce a story on Bluesky or LinkedIn | `_scripts/post_bluesky.py` (or `/announce` in Claude Code) | [Social media](#announce-a-story-on-social-media) |
 | Add, move or update a person | `_data/people.yml` (+ headshot in `assets/img/people/`) | [People](#people) |
-| Add a publication | `_data/publications.yml` | [Publications](#publications) |
+| Add a publication | `_data/publications.yml` (or `/publications` in Claude Code) | [Publications](#publications) |
 | Change a research area | `_data/research.yml` (+ banner in `assets/img/research/`) | [Research areas](#research-areas) |
 | Change a course | `_data/settings.yml` → `courses` | [Courses](#courses) |
 | Change the CV page | `_data/cv/*.yml` | [CV](#cv) |
@@ -96,7 +96,7 @@ All in `_data/people.yml`; field meanings are in SITE_GUIDE.md §2.
 
 ## Publications
 
-`_data/publications.yml`, newest first, `number` counting up (the newest has the highest number).
+`_data/publications.yml`, newest first, `number` counting up (the newest has the highest number). In Claude Code, `/publications` (or "check for new papers") runs the steps below, shows you the drafts, and adds only what you approve.
 
 **Check for new papers** (OpenAlex) and add them:
 ```bash

@@ -79,7 +79,7 @@ Every page file lives in `_pages/` and sets its own `permalink` (the address); `
 | `assets/` | Files served as-is: `img/` (by page: `courses/`, `lab/`, `news/<slug>/`, `people/`, `research/`), `interactive/`, `video/`, `css/main.scss` (imports `_sass/main.scss`), `libs/` (Bootstrap, Font Awesome), icons | Yes |
 | `_sources/` | Originals: `images/` (uncropped images, mirroring `assets/img/`), `interactive/<name>/` (figure source code and rebuild scripts), `documents/` (the CV PDF) | No |
 | `_scripts/` | `build.sh`, `check_site.py`, `post_bluesky.py`, `check_publications.py` (+ `publications_ignore.txt`), `local-build/Gemfile` | No |
-| `.claude/skills/` | Claude Code skills for this site (`announce`: social media posts) | No |
+| `.claude/skills/` | Claude Code skills for this site (`announce`: social media posts; `publications`: find, verify and add papers) | No |
 | `docs/` | These guides | No |
 | `Images/` | Raw uploads (git-ignored); never reference it | No |
 | `README.md`, `CLAUDE.md`, `AGENTS.md` | Overview for people; instructions for AI agents | No |
@@ -240,7 +240,7 @@ Images in the same place must have the same proportions:
 - Newest first, numbered consecutively (newest = highest number).
 - Authors as initials then surname (`H.T. Chiang, L.D. Pozzo`). **Prof. Pozzo is always `L.D. Pozzo`** (`D.C. Pozzo` before her 2013 name change), even when the publisher lists "L. Pozzo" or "Lilo Pozzo"; `check_publications.py` does this automatically. Journal as `Journal, vol(issue), pages (year)`; `url` = `https://doi.org/<doi>`.
 - Peer-reviewed journal articles and reviews, plus ASEE (American Society for Engineering Education) conference papers and the existing SPIE proceedings entry. No abstracts, patents, theses, preprints, datasets, software releases, reports or peer-review records.
-- **Finding new papers:** run `_scripts/check_publications.py` (recipe in HOW_TO.md). It lists works in Prof. Pozzo's OpenAlex profile that aren't on the page yet; works the owner decided not to list go in `_scripts/publications_ignore.txt`.
+- **Finding new papers:** use the `/publications` skill (`.claude/skills/publications/`) or run `_scripts/check_publications.py` (recipe in HOW_TO.md). It lists works in Prof. Pozzo's OpenAlex profile that aren't on the page yet; works the owner decided not to list go in `_scripts/publications_ignore.txt`.
 - **Numbers shift** when an older paper is added (the list is renumbered so the newest has the highest number). Refer to papers by title or DOI in notes, or update the numbers after adding.
 - **Featured on the home page = the six newest papers with `corresponding: true`.** This is automatic: mark each paper where Prof. Pozzo is a corresponding author, and `_includes/publications.html` picks the newest six. Don't hand-pick papers or add `featured` flags. How to decide is in §6.
 - **Open Access badge (`open_access: true`):** only if the journal is fully (gold) open access in the [DOAJ](https://doaj.org) **and** the paper's year is on or after the journal's DOAJ `oa_start` year. Currently qualifying: Digital Discovery (2022+), ACS "Au" journals (e.g. ACS Polymers Au, 2021+), npj Computational Materials, Nature Communications, Photoacoustics (2013+), Ultrasonics Sonochemistry (2021+), Journal of Open Hardware, Journal of Open Source Software. Not Advanced Materials Interfaces before 2023, and never hybrid journals.
